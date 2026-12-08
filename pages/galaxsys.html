@@ -1,0 +1,42 @@
+<!-- Galaxsys campaign-driven alert dashboard. Loaded by js/router.js. -->
+<main id="gxMain">
+  <div id="gxDashboard" class="hide">
+    <section class="bar gx-filterbar">
+      <div class="pre gx-filter-head">
+        <b>Filters</b><span id="gxFilterCount"></span>
+        <button id="gxClearFilters">Clear filters</button>
+      </div>
+      <label>Campaign<select id="gxCampaign"><option value="">All campaigns</option></select></label>
+      <label>Partner<select id="gxPartner"><option value="">All partners</option></select></label>
+      <label>Player ID<input id="gxPlayer" placeholder="Search player ID"></label>
+      <label>Game / Game Type<input id="gxGame" placeholder="Search game"></label>
+      <label>Search all fields<input id="gxSearch" placeholder="Campaign, player, round, cycle…"></label>
+      <label>Date from<input id="gxDateFrom" type="date"></label>
+      <label>Date to<input id="gxDateTo" type="date"></label>
+    </section>
+
+    <div class="gx-content">
+      <section class="card">
+        <h2>Overview</h2>
+        <div class="kpis" id="gxKpis"></div>
+        <p class="gx-quality" id="gxQuality"></p>
+      </section>
+      <div class="grid2 gx-chart-grid">
+        <section class="card wide"><h2>Alert records by campaign</h2><div class="ch gx-chart"><canvas id="gxCampaignChart"></canvas></div></section>
+        <section class="card"><h2>Alert records over time (UTC)</h2><div class="ch gx-chart"><canvas id="gxDailyChart"></canvas></div></section>
+        <section class="card"><h2>Top partners</h2><div class="ch gx-chart"><canvas id="gxPartnerChart"></canvas></div></section>
+      </div>
+      <section class="card">
+        <h2>Campaign summary</h2>
+        <p class="gx-hint">Campaign types are classified by the exact campaign line in the Body field. Fields and available metrics vary by campaign schema.</p>
+        <div class="tbl" id="gxCampaignTable"></div>
+      </section>
+      <section class="card">
+        <div class="gx-section-heading"><div><h2>Filtered alert records</h2><p class="gx-hint">Select a row to inspect the original schema fields and source email body.</p></div>
+          <div class="row gx-pagination"><button id="gxPrev" disabled>Previous</button><span id="gxPageInfo"></span><button id="gxNext" disabled>Next</button></div>
+        </div>
+        <div class="tbl gx-records" id="gxRecordsTable"></div>
+      </section>
+    </div>
+  </div>
+</main>

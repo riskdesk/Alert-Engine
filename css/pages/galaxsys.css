@@ -1,0 +1,10 @@
+/* Galaxsys campaign-aware alert dashboard. */
+#gxMain{padding:14px 24px 22px;display:grid;gap:14px}
+.gx-filterbar{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));position:sticky;top:0;z-index:5}.gx-filter-head{display:flex;align-items:center;gap:12px}.gx-filter-head b{font-size:12px}.gx-filter-head span{font-size:12px;color:var(--mute);margin-right:auto}
+.gx-filterbar label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute)}.gx-filterbar input,.gx-filterbar select{width:100%;padding:6px 8px;font-size:12px}
+.gx-content{padding:0;display:grid;gap:14px}.gx-quality{font-size:11px;color:var(--mute);margin:10px 0 0;line-height:1.6}.gx-chart{height:300px}.gx-chart-grid .wide .gx-chart{height:360px}
+.gx-hint{font-size:11px;color:var(--mute);margin:0 0 9px}.gx-records{max-height:72vh}.gx-records table{min-width:1250px;font-size:11px}.gx-records th,.gx-records td{padding:7px 8px;white-space:nowrap}.gx-record{cursor:pointer}.gx-record:hover td{background:var(--soft)}
+.gx-detail-row td{background:var(--soft)!important;padding:12px 14px}.gx-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px 16px}.gx-details div{display:grid;gap:2px;font-size:11px}.gx-details b{color:var(--mute);font-weight:500}.gx-details span{overflow-wrap:anywhere}.gx-detail-row details{margin-top:12px;color:var(--mute);font-size:11px}.gx-detail-row pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:10px;color:var(--ink)}
+.gx-section-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.gx-section-heading h2{margin-bottom:3px}.gx-pagination{font-size:11px;color:var(--mute);white-space:nowrap}.gx-pagination button{font-size:11px;padding:5px 8px}
+@media(max-width:900px){#gxMain{padding:10px 12px}.gx-filterbar{position:static}.gx-section-heading{flex-direction:column}.gx-chart{height:260px}}
+@media(max-width:600px){#sharedUploadPanel{padding:12px 12px 0}.gx-filterbar{grid-template-columns:1fr 1fr}.gx-filter-head{grid-column:1/-1}.gx-chart-grid{grid-template-columns:1fr}}

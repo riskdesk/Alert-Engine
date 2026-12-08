@@ -1,0 +1,3 @@
+/* Breakpoints (loaded last so they override component padding). */
+@media(max-width:1000px){.grid2,#dTabs{grid-template-columns:1fr}}
+@media(max-width:600px){header,main,.bar{padding-left:12px;padding-right:12px}}

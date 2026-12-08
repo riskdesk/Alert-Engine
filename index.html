@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Analysis Tool – Alerting & Anomaly Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet" href="./css/variables.css">
+<link rel="stylesheet" href="./css/global.css">
+<link rel="stylesheet" href="./css/layout.css">
+<link rel="stylesheet" href="./css/components.css">
+<link rel="stylesheet" href="./css/navigation.css">
+<link rel="stylesheet" href="./css/pages/relum.css">
+<link rel="stylesheet" href="./css/pages/galaxsys.css">
+<link rel="stylesheet" href="./css/pages/under-construction.css">
+<link rel="stylesheet" href="./css/responsive.css">
+</head><body>
+<header><div class="row" style="gap:20px"><h1>Risk Analysis Tool – Alerting & Anomaly Analytics</h1><nav class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-tab="relum">Relum</button><button class="tab" role="tab" aria-selected="false" data-tab="galaxsys">Galaxsys</button></nav><div class="info"><button class="ib" id="ib" aria-label="Relum file format" aria-expanded="false" aria-controls="ip">i</button>
+<div class="ip" id="ip" role="dialog" aria-label="File format information"><div id="fmt-relum"><b>Relum upload file format</b>
+<p>Upload the alert mailbox export exactly as downloaded: one <code>.xlsx</code>, <code>.xls</code> or <code>.csv</code> file with a header row. No columns need to be deleted or renamed.</p>
+<table class="ft"><tr><td><code>Subject</code></td><td>Alert title, e.g. <i>Alert: Consecutive Wins Detected</i></td></tr><tr><td><code>Body</code> (or <code>Data</code>)</td><td>Alert text with fields as <i>Name: value</i></td></tr><tr><td><code>To: (Name)</code></td><td>Recipient or department</td></tr><tr><td><code>N</code></td><td>Optional record number. If missing, the row number is used</td></tr></table>
+<p>All other columns (From, To: (Address), CC, BCC, Importance…) are ignored.</p>
+<p>Fields read from <code>Body</code>: Anomaly Type, Rule Name, Player Id, Date, Project Id, Project, Provider Id, Provider Name, Project Type, Project Status, Game Category, Game Name, GGR Amount, Bet Amount, Win Amount, Multiplier, Number of Consecutive Cancels/Wins, Deviation.</p>
+<ul><li>The greeting, tracking link and closing text in <code>Body</code> are ignored automatically.</li><li>Emails that are not anomaly alerts (password reminders, “reach limit” notices) are skipped and counted.</li><li>Dates: MM/DD/YYYY HH:MM:SS, DD/MM/YYYY, YYYY-MM-DD or Excel dates.</li><li>CSV separator: comma, semicolon or tab. Encoding: UTF-8 or Windows-1252.</li><li>Title rows above the header and extra sheets are fine.</li><li>Round Id is ignored. Rows with an empty <code>Body</code> cell are skipped.</li></ul></div><div id="fmt-galaxsys" class="hide"><b>Galaxsys upload file format</b>
+<p>Upload the original Outlook mailbox export as <code>.csv</code>, <code>.xlsx</code> or <code>.xls</code>. Keep the <code>Subject</code> and <code>Body</code> columns and all other columns unchanged.</p>
+<ul><li>The shared subject (usually <code>New Gaming Alert</code>) is not used to classify alert types.</li><li>Each Body is parsed from <code>Dear CasinoRisk,</code>. The campaign is read from <code>There is a new alert for &lt;Campaign Name&gt;,</code>.</li><li>The provider and the embedded tab-separated header determine the data schema. The parser supports all 18 campaign names and all 12 schemas in the Galaxsys specification.</li><li>Tracking URLs before the first data field are removed. Trailing tabs are handled without losing a genuinely empty last field.</li><li>Campaign fields are normalized for filtering and reporting; the original field values and source email row are retained.</li><li>Round ID and Cycle ID are preserved as text to avoid 64-bit integer precision loss.</li><li>All processing is performed locally in the browser.</li></ul></div></div></div></div>
+<div class="row" id="acts"><span id="status">No file loaded</span>
+<input type="file" id="file" accept=".csv,.xlsx,.xls" hidden>
+<button class="pri" id="bUpload">Upload file</button>
+<button id="bPdf" disabled>Export PDF</button><button id="bXls" disabled>Export Excel</button><button id="bReset">Reset all</button><button id="bTheme" aria-label="Toggle theme">◐</button></div></header>
+<main id="sharedUploadPanel"><div class="drop" id="sharedDrop" tabindex="0" role="button" aria-label="Drop an alert export here or click to select a file">Drop the alert export here exactly as downloaded (.xlsx, .xls or .csv). No editing needed. Everything is processed in your browser.</div></main>
+<div id="viewRelum"></div>
+<div id="viewGalaxsys" class="hide"></div>
+<div class="ov hide" id="ov" role="status" aria-live="polite"><div class="ovb"><div class="spin"></div><b id="ovT">Loading…</b><div id="ovS" style="font-size:12px;color:var(--mute);margin-top:4px"></div><div class="prog"><i id="ovP"></i></div></div></div>
+<div id="toasts" aria-live="assertive"></div>
+<script src="./js/shared/dom.js"></script>
+<script src="./js/shared/csv.js"></script>
+<script src="./js/shared/formatting.js"></script>
+<script src="./js/shared/loading.js"></script>
+<script src="./js/shared/notifications.js"></script>
+<script src="./js/shared/utilities.js"></script>
+<script src="./js/components.js"></script>
+<script src="./js/alerts/state.js"></script>
+<script src="./js/alerts/parser.js"></script>
+<script src="./js/alerts/filters.js"></script>
+<script src="./js/alerts/calculations.js"></script>
+<script src="./js/alerts/charts.js"></script>
+<script src="./js/alerts/rendering.js"></script>
+<script src="./js/exports/alerts-excel.js"></script>
+<script src="./js/exports/alerts-pdf.js"></script>
+<script src="./js/alerts/events.js"></script>
+<script src="./js/galaxsys/parser.js"></script>
+<script src="./js/galaxsys/dashboard.js"></script>
+<script src="./js/galaxsys/exports.js"></script>
+<script src="./js/galaxsys/events.js"></script>
+<script src="./js/router.js"></script>
+<script src="./js/navigation.js"></script>
+<script src="./js/app.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+<!-- Relum alert analytics view: sticky filter bar + dashboard. Loaded by js/router.js -->
+<div class="bar hide" id="bar"></div>
+<main>
+<div id="app" class="hide" style="display:grid;gap:16px">
+<section class="card"><h2>Overview</h2><div class="kpis" id="kpis"></div><p id="quality" style="font-size:12px;color:var(--mute);margin:10px 0 0"></p></section>
+<div class="grid2">
+<section class="card wide"><h2>Alerts and GGR by day</h2><div class="ch"><canvas id="cDay"></canvas></div></section>
+<section class="card"><h2>Alerts by hour of day</h2><div class="ch"><canvas id="cHour"></canvas></div></section>
+<section class="card wide"><h2>Volume and financial impact by subject</h2><div class="ch"><canvas id="cSub"></canvas></div></section>
+<section class="card"><h2>Top providers</h2><div class="ch"><canvas id="cProv"></canvas></div></section>
+<section class="card"><h2>Top rules</h2><div class="ch"><canvas id="cRule"></canvas></div></section>
+<section class="card"><h2>Consecutive count distribution</h2><div class="ch"><canvas id="cCon"></canvas></div></section>
+</div>
+<section class="card"><h2>Subject summary</h2><div class="tbl" id="tSub"></div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Breakdown</h2><select id="gBy"></select></div><div class="tbl" id="tGrp"></div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Alert type drill-down</h2><select id="dSel"></select></div><div class="chips" id="dChips"></div>
+<div class="grid2" id="dTabs"></div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>Filtered alerts</h2><div class="row"><button id="pPrev">Previous</button><span id="pInfo"></span><button id="pNext">Next</button></div></div><p style="font-size:12px;color:var(--mute);margin:0 0 8px">Select a row to see the raw alert text.</p><div class="tbl" id="tRec" ></div></section>
+</div></main>
