@@ -77,7 +77,9 @@ function initGalaxsys() {
   if (countNode && !countNode.dataset.gxFormatObserver) {
     countNode.dataset.gxFormatObserver = '1';
     new MutationObserver(() => {
-      countNode.textContent = countNode.textContent.replace(/ records match$/, ' alerts match');
+      const currentText = countNode.textContent;
+      const formattedText = currentText.replace(/ records match$/, ' alerts match');
+      if (formattedText !== currentText) countNode.textContent = formattedText;
     }).observe(countNode, { childList: true, characterData: true, subtree: true });
   }
 }
