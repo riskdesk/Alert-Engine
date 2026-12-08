@@ -1,20 +1,22 @@
 <!-- Galaxsys campaign-driven alert dashboard. Loaded by js/router.js. -->
-<main id="gxMain">
-  <div id="gxDashboard" class="hide">
-    <section class="bar gx-filterbar">
-      <div class="pre gx-filter-head">
-        <b>Filters</b><span id="gxFilterCount"></span>
-        <button id="gxClearFilters">Clear filters</button>
-      </div>
-      <label>Campaign<select id="gxCampaign"><option value="">All campaigns</option></select></label>
-      <label>Partner<select id="gxPartner"><option value="">All partners</option></select></label>
-      <label>Player ID<input id="gxPlayer" placeholder="Search player ID"></label>
-      <label>Game / Game Type<input id="gxGame" placeholder="Search game"></label>
-      <label>Search all fields<input id="gxSearch" placeholder="Campaign, player, round, cycle…"></label>
-      <label>Date from<input id="gxDateFrom" type="date"></label>
-      <label>Date to<input id="gxDateTo" type="date"></label>
-    </section>
+<div id="gxDashboard" class="hide">
+  <!-- Keep the filter banner at the same level as Relum's #bar so the shared
+       .bar and .pre styles control its full-width position, direction and sizing. -->
+  <section class="bar gx-filterbar">
+    <div class="pre gx-filter-head">
+      <b>Filters</b><span id="gxFilterCount"></span>
+      <button id="gxClearFilters">Clear filters</button>
+    </div>
+    <label>Campaign<select id="gxCampaign"><option value="">All campaigns</option></select></label>
+    <label>Partner<select id="gxPartner"><option value="">All partners</option></select></label>
+    <label>Player ID<input id="gxPlayer" placeholder="Search player ID"></label>
+    <label>Game / Game Type<input id="gxGame" placeholder="Search game"></label>
+    <label>Search all fields<input id="gxSearch" placeholder="Campaign, player, round, cycle…"></label>
+    <label>Date from<input id="gxDateFrom" type="date"></label>
+    <label>Date to<input id="gxDateTo" type="date"></label>
+  </section>
 
+  <main id="gxMain">
     <div class="gx-content">
       <section class="card">
         <h2>Overview</h2>
@@ -38,5 +40,5 @@
         <div class="tbl gx-records" id="gxRecordsTable"></div>
       </section>
     </div>
-  </div>
-</main>
+  </main>
+</div>
