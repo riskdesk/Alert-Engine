@@ -43,6 +43,9 @@ async function gxLoadFile(file) {
     gxBuildFilters();
     gxRenderDashboard();
     syncAppChrome();
+    // Match Relum's status wording and presentation; the shared #status element
+    // supplies the same font, size, color, alignment and position for both modules.
+    status(`Galaxsys: ${GX_STATE.all.length.toLocaleString()} alerts loaded`);
     done();
     const importNote = (window.CSV_IMPORT_WARNINGS || []).length ? ' The final, incomplete mailbox metadata field was safely ignored; all alert Body cells were retained.' : '';
     notify('Galaxsys file loaded', `${parsed.records.length.toLocaleString()} records parsed from ${file.name}.${importNote}`, 1);
@@ -55,4 +58,26 @@ async function gxLoadFile(file) {
 
 function initGalaxsys() {
   gxInitDashboard();
+
+  // Keep the shared header status in Relum's format even when the app shell
+  // refreshes it after switching tabs or resetting another module.
+  const statusNode = document.querySelector('#status');
+  if (statusNode && !statusNode.dataset.gxFormatObserver) {
+    statusNode.dataset.gxFormatObserver = '1';
+    new MutationObserver(() => {
+      if (window.ACTIVE_MODULE !== 'galaxsys') return;
+      const match = statusNode.textContent.match(/^Galaxsys: .*? · ([\d,]+) records$/);
+      if (match) statusNode.textContent = `Galaxsys: ${match[1]} alerts loaded`;
+    }).observe(statusNode, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Relum calls these items "alerts". Keep the Galaxsys result counter wording
+  // identical while preserving the campaign-specific filtering logic.
+  const countNode = document.querySelector('#gxFilterCount');
+  if (countNode && !countNode.dataset.gxFormatObserver) {
+    countNode.dataset.gxFormatObserver = '1';
+    new MutationObserver(() => {
+      countNode.textContent = countNode.textContent.replace(/ records match$/, ' alerts match');
+    }).observe(countNode, { childList: true, characterData: true, subtree: true });
+  }
 }
