@@ -256,12 +256,50 @@ function gxClearData() {
 function gxInitDashboard() {
   if (GX_STATE.initialized) return;
   GX_STATE.initialized = true;
+
+  // Match the Relum preset row exactly: same .pre container, button order,
+  // native button sizing, and result-count placement. Keep this change local
+  // to the Galaxsys module; the shared app styles already define .pre.
+  const filterHead = document.querySelector('#gxDashboard .gx-filter-head');
+  if (filterHead) {
+    filterHead.classList.remove('gx-filter-head');
+    filterHead.innerHTML = `
+      <button type="button" data-gx-preset="all">All data</button>
+      <button type="button" data-gx-preset="30">Last 30 days</button>
+      <button type="button" data-gx-preset="7">Last 7 days</button>
+      <button type="button" id="gxClearFilters">Clear filters</button>
+      <span id="gxFilterCount"></span>`;
+  }
+
   const controls = ['#gxCampaign', '#gxPartner', '#gxPlayer', '#gxGame', '#gxSearch', '#gxDateFrom', '#gxDateTo'];
   controls.forEach(selector => {
     const el = $(selector);
     el.addEventListener('input', () => { clearTimeout(window._gxFilterTimer); window._gxFilterTimer = setTimeout(gxApplyFilters, 150); });
     el.addEventListener('change', gxApplyFilters);
   });
+
+  // Date presets use the latest date in the imported Galaxsys data, matching
+  // Relum's behavior even when the source export is historical.
+  filterHead?.addEventListener('click', event => {
+    const presetButton = event.target.closest('button[data-gx-preset]');
+    if (!presetButton) return;
+    const preset = presetButton.dataset.gxPreset;
+    const latestDate = GX_STATE.all.map(gxDateFor).filter(Boolean)
+      .map(value => value.slice(0, 10)).sort().at(-1) || '';
+
+    if (preset === 'all' || !latestDate) {
+      $('#gxDateFrom').value = '';
+      $('#gxDateTo').value = '';
+    } else {
+      const days = Number(preset);
+      const start = new Date(`${latestDate}T00:00:00.000Z`);
+      start.setUTCDate(start.getUTCDate() - (days - 1));
+      $('#gxDateFrom').value = start.toISOString().slice(0, 10);
+      $('#gxDateTo').value = latestDate;
+    }
+    gxApplyFilters();
+  });
+
   $('#gxClearFilters').onclick = () => {
     controls.forEach(selector => { $(selector).value = ''; });
     gxApplyFilters();
