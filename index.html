@@ -18,13 +18,16 @@
 <link rel="stylesheet" href="./css/pages/under-construction.css">
 <link rel="stylesheet" href="./css/responsive.css">
 <style>
-/* Stable header: identity/navigation row above a single upload/export toolbar row. */
+/* Stable header: identity/navigation row above a non-scrolling upload/export toolbar. */
 header{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;}
 header>.row:first-child{min-width:0;}
-#acts{grid-column:1/-1;display:flex;flex-wrap:nowrap!important;align-items:center;width:100%;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;}
-#acts::-webkit-scrollbar{display:none;}
-#acts #status{flex:1 1 0;width:0;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-#acts>button{flex:0 0 auto;white-space:nowrap;}
+#acts{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) repeat(5,max-content);align-items:center;gap:8px;width:100%;min-width:0;max-width:100%;overflow:visible;}
+#acts #status{min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#acts>button{white-space:nowrap;}
+@media(max-width:760px){
+  #acts{grid-template-columns:repeat(3,max-content);justify-content:start;}
+  #acts #status{grid-column:1/-1;width:100%;}
+}
 </style>
 </head><body>
 <header><div class="row" style="gap:20px"><h1>Risk Analysis Tool – Alerting & Anomaly Analytics</h1><nav class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-tab="relum">Relum</button><button class="tab" role="tab" aria-selected="false" data-tab="galaxsys">Galaxsys</button><button class="tab" role="tab" aria-selected="false" data-tab="centrivo">Centrivo</button></nav><div class="info"><button class="ib" id="ib" aria-label="Relum file format" aria-expanded="false" aria-controls="ip">i</button>
