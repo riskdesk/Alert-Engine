@@ -17,6 +17,13 @@
 <link rel="stylesheet" href="./css/pages/centrivo.css">
 <link rel="stylesheet" href="./css/pages/under-construction.css">
 <link rel="stylesheet" href="./css/responsive.css">
+<style>
+/* Keep the upload/export controls together when the loaded-file status gets longer. */
+#acts{flex-wrap:nowrap;min-width:0;max-width:100%;}
+#acts #status{flex:0 1 auto;min-width:0;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#acts>button{flex:0 0 auto;white-space:nowrap;}
+@media(max-width:700px){#acts{overflow-x:auto;scrollbar-width:none;}#acts::-webkit-scrollbar{display:none;}}
+</style>
 </head><body>
 <header><div class="row" style="gap:20px"><h1>Risk Analysis Tool – Alerting & Anomaly Analytics</h1><nav class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-tab="relum">Relum</button><button class="tab" role="tab" aria-selected="false" data-tab="galaxsys">Galaxsys</button><button class="tab" role="tab" aria-selected="false" data-tab="centrivo">Centrivo</button></nav><div class="info"><button class="ib" id="ib" aria-label="Relum file format" aria-expanded="false" aria-controls="ip">i</button>
 <div class="ip" id="ip" role="dialog" aria-label="File format information"><div id="fmt-relum"><b>Relum upload file format</b>
