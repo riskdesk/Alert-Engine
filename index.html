@@ -14,18 +14,23 @@
 <link rel="stylesheet" href="./css/navigation.css">
 <link rel="stylesheet" href="./css/pages/relum.css">
 <link rel="stylesheet" href="./css/pages/galaxsys.css">
+<link rel="stylesheet" href="./css/pages/centrivo.css">
 <link rel="stylesheet" href="./css/pages/under-construction.css">
 <link rel="stylesheet" href="./css/responsive.css">
 </head><body>
-<header><div class="row" style="gap:20px"><h1>Risk Analysis Tool – Alerting & Anomaly Analytics</h1><nav class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-tab="relum">Relum</button><button class="tab" role="tab" aria-selected="false" data-tab="galaxsys">Galaxsys</button></nav><div class="info"><button class="ib" id="ib" aria-label="Relum file format" aria-expanded="false" aria-controls="ip">i</button>
+<header><div class="row" style="gap:20px"><h1>Risk Analysis Tool – Alerting & Anomaly Analytics</h1><nav class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-tab="relum">Relum</button><button class="tab" role="tab" aria-selected="false" data-tab="galaxsys">Galaxsys</button><button class="tab" role="tab" aria-selected="false" data-tab="centrivo">Centrivo</button></nav><div class="info"><button class="ib" id="ib" aria-label="Relum file format" aria-expanded="false" aria-controls="ip">i</button>
 <div class="ip" id="ip" role="dialog" aria-label="File format information"><div id="fmt-relum"><b>Relum upload file format</b>
 <p>Upload the alert mailbox export exactly as downloaded: one <code>.xlsx</code>, <code>.xls</code> or <code>.csv</code> file with a header row. No columns need to be deleted or renamed.</p>
 <table class="ft"><tr><td><code>Subject</code></td><td>Alert title, e.g. <i>Alert: Consecutive Wins Detected</i></td></tr><tr><td><code>Body</code> (or <code>Data</code>)</td><td>Alert text with fields as <i>Name: value</i></td></tr><tr><td><code>To: (Name)</code></td><td>Recipient or department</td></tr><tr><td><code>N</code></td><td>Optional record number. If missing, the row number is used</td></tr></table>
 <p>All other columns (From, To: (Address), CC, BCC, Importance…) are ignored.</p>
 <p>Fields read from <code>Body</code>: Anomaly Type, Rule Name, Player Id, Date, Project Id, Project, Provider Id, Provider Name, Project Type, Project Status, Game Category, Game Name, GGR Amount, Bet Amount, Win Amount, Multiplier, Number of Consecutive Cancels/Wins, Deviation.</p>
-<ul><li>The greeting, tracking link and closing text in <code>Body</code> are ignored automatically.</li><li>Emails that are not anomaly alerts (password reminders, “reach limit” notices) are skipped and counted.</li><li>Dates: MM/DD/YYYY HH:MM:SS, DD/MM/YYYY, YYYY-MM-DD or Excel dates.</li><li>CSV separator: comma, semicolon or tab. Encoding: UTF-8 or Windows-1252.</li><li>Title rows above the header and extra sheets are fine.</li><li>Round Id is ignored. Rows with an empty <code>Body</code> cell are skipped.</li></ul></div><div id="fmt-galaxsys" class="hide"><b>Galaxsys upload file format</b>
+<ul><li>The greeting, tracking link and closing text in <code>Body</code> are ignored automatically.</li><li>Emails that are not anomaly alerts (password reminders, “reach limit” notices) are skipped and counted.</li><li>Dates: MM/DD/YYYY HH:MM:SS, DD/MM/YYYY, YYYY-MM-DD or Excel dates.</li><li>CSV separator: comma, semicolon or tab. Encoding: UTF-8 or Windows-1252.</li><li>Title rows above the header and extra sheets are fine.</li><li>Round Id is ignored. Rows with an empty <code>Body</code> cell are skipped.</li></ul></div>
+<div id="fmt-galaxsys" class="hide"><b>Galaxsys upload file format</b>
 <p>Upload the original Outlook mailbox export as <code>.csv</code>, <code>.xlsx</code> or <code>.xls</code>. Keep the <code>Subject</code> and <code>Body</code> columns and all other columns unchanged.</p>
-<ul><li>The shared subject (usually <code>New Gaming Alert</code>) is not used to classify alert types.</li><li>Each Body is parsed from <code>Dear CasinoRisk,</code>. The campaign is read from <code>There is a new alert for &lt;Campaign Name&gt;,</code>.</li><li>The provider and the embedded tab-separated header determine the data schema. The parser supports all 18 campaign names and all 12 schemas in the Galaxsys specification.</li><li>Tracking URLs before the first data field are removed. Trailing tabs are handled without losing a genuinely empty last field.</li><li>Campaign fields are normalized for filtering and reporting; the original field values and source email row are retained.</li><li>Round ID and Cycle ID are preserved as text to avoid 64-bit integer precision loss.</li><li>All processing is performed locally in the browser.</li></ul></div></div></div></div>
+<ul><li>The shared subject (usually <code>New Gaming Alert</code>) is not used to classify alert types.</li><li>Each Body is parsed from <code>Dear CasinoRisk,</code>. The campaign is read from <code>There is a new alert for &lt;Campaign Name&gt;,</code>.</li><li>The provider and the embedded tab-separated header determine the data schema. The parser supports all 18 campaign names and all 12 schemas in the Galaxsys specification.</li><li>Tracking URLs before the first data field are removed. Trailing tabs are handled without losing a genuinely empty last field.</li><li>Campaign fields are normalized for filtering and reporting; the original field values and source email row are retained.</li><li>Round ID and Cycle ID are preserved as text to avoid 64-bit integer precision loss.</li><li>All processing is performed locally in the browser.</li></ul></div>
+<div id="fmt-centrivo" class="hide"><b>Centrivo upload file format</b>
+<p>Upload the original Outlook export as <code>.csv</code>, <code>.xlsx</code> or <code>.xls</code>. Keep the original <code>Subject</code> and <code>Body</code> columns and all other metadata unchanged.</p>
+<ul><li><code>Subject</code> identifies the alert family. <code>Body</code> is parsed using alert-specific patterns; tracking URLs are removed for extraction while the original Body is retained.</li><li>Recognised alert families: Provider GGR Limit by Player, Provider Total GGR Limit, Deposit Comparing Tool, Balance Adjustment Notification and Jackpot Win Notification.</li><li>Deposit emails can contain multiple PlayerId blocks. Each player-level alert is expanded into its own event record and linked to the original email row.</li><li>Extracted fields include player ID, username, partner / partner ID, brand, provider, GGR, deposit amount, adjustment amount and threshold, currency, rule, adjustment type, operation, calculation mode, jackpot win amount, round ID and event date.</li><li>Event timestamps are present only in Jackpot Win Notification records in the supplied export. Other alerts are not assigned inferred dates; date presets therefore match only records with a known event date.</li><li>Unrecognised or incomplete alert bodies are retained as partial records with the full original Body available in the row drill-down.</li><li>Exact duplicate source rows are removed; repeated Subject + Body content with differing source metadata is retained to avoid discarding a potentially separate email.</li><li>All processing is performed locally in the browser.</li></ul></div></div></div></div>
 <div class="row" id="acts"><span id="status">No file loaded</span>
 <input type="file" id="file" accept=".csv,.xlsx,.xls" hidden>
 <button class="pri" id="bUpload">Upload file</button>
@@ -33,6 +38,7 @@
 <main id="sharedUploadPanel"><div class="drop" id="sharedDrop" tabindex="0" role="button" aria-label="Drop an alert export here or click to select a file">Drop the alert export here exactly as downloaded (.xlsx, .xls or .csv). No editing needed. Everything is processed in your browser.</div></main>
 <div id="viewRelum"></div>
 <div id="viewGalaxsys" class="hide"></div>
+<div id="viewCentrivo" class="hide"></div>
 <div class="ov hide" id="ov" role="status" aria-live="polite"><div class="ovb"><div class="spin"></div><b id="ovT">Loading…</b><div id="ovS" style="font-size:12px;color:var(--mute);margin-top:4px"></div><div class="prog"><i id="ovP"></i></div></div></div>
 <div id="toasts" aria-live="assertive"></div>
 <script src="./js/shared/dom.js"></script>
@@ -55,6 +61,10 @@
 <script src="./js/galaxsys/dashboard.js"></script>
 <script src="./js/galaxsys/exports.js"></script>
 <script src="./js/galaxsys/events.js"></script>
+<script src="./js/centrivo/parser.js"></script>
+<script src="./js/centrivo/dashboard.js"></script>
+<script src="./js/centrivo/exports.js"></script>
+<script src="./js/centrivo/events.js"></script>
 <script src="./js/router.js"></script>
 <script src="./js/navigation.js"></script>
 <script src="./js/app.js"></script>

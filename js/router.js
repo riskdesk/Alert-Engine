@@ -1,7 +1,8 @@
 // Loads HTML view fragments from /pages into their containers (once per view).
 const VIEWS = {
   relum: { el: 'viewRelum', file: 'relum.html', init: () => initAlerts() },
-  galaxsys: { el: 'viewGalaxsys', file: 'galaxsys.html', init: () => initGalaxsys() }
+  galaxsys: { el: 'viewGalaxsys', file: 'galaxsys.html', init: () => initGalaxsys() },
+  centrivo: { el: 'viewCentrivo', file: 'centrivo.html', init: () => initCentrivo() }
 };
 const loadedViews = {};
 function loadView(id) {

@@ -1,0 +1,71 @@
+<!-- Centrivo Body-driven alert dashboard; loaded independently by js/router.js. -->
+<div id="ctDashboard" class="hide">
+  <section class="bar ct-filterbar" id="ctFilterbar">
+    <div class="pre ct-presets" id="ctPresets">
+      <button type="button" data-ct-preset="all">All data</button>
+      <button type="button" data-ct-preset="30">Last 30 days</button>
+      <button type="button" data-ct-preset="7">Last 7 days</button>
+      <button type="button" id="ctClearFilters">Clear filters</button>
+      <span id="ctFilterCount"></span>
+    </div>
+    <label>Alert type<select id="ctType"><option value="">All alert types</option></select></label>
+    <label>Partner / brand<select id="ctParty"><option value="">All partners and brands</option></select></label>
+    <label>Provider<select id="ctProvider"><option value="">All providers</option></select></label>
+    <label>Player ID<input id="ctPlayer" placeholder="Search player ID"></label>
+    <label>Username<input id="ctUsername" placeholder="Search username"></label>
+    <label>Currency<select id="ctCurrency"><option value="">All currencies</option></select></label>
+    <label>Rule / condition<select id="ctRule"><option value="">All rules and conditions</option></select></label>
+    <label>Search all fields<input id="ctSearch" placeholder="Player, round, provider, amount…"></label>
+    <label>Event date from<input id="ctDateFrom" type="date"></label>
+    <label>Event date to<input id="ctDateTo" type="date"></label>
+  </section>
+  <p class="ct-date-note" id="ctDateCoverage"></p>
+
+  <main id="ctMain">
+    <div class="ct-content">
+      <section class="card">
+        <h2>Overview</h2>
+        <div class="kpis" id="ctKpis"></div>
+        <p class="ct-quality" id="ctQuality"></p>
+      </section>
+
+      <div class="grid2 ct-chart-grid">
+        <section class="card wide"><h2>Alert records by type</h2><div class="ch ct-chart"><canvas id="ctTypeChart"></canvas></div></section>
+        <section class="card"><h2>Provider GGR / jackpot alerts by provider</h2><div class="ch ct-chart"><canvas id="ctProviderChart"></canvas></div></section>
+        <section class="card"><h2>Top partners and brands</h2><div class="ch ct-chart"><canvas id="ctPartyChart"></canvas></div></section>
+        <section class="card wide"><h2>Jackpot wins by known event date (UTC)</h2><div class="ch ct-chart"><canvas id="ctDateChart"></canvas></div><p class="ct-hint">Only jackpot notifications in this export contain event timestamps.</p></section>
+      </div>
+
+      <section class="card">
+        <h2>Alert type summary</h2>
+        <p class="ct-hint">Source emails and parsed event records are counted separately because one deposit email can contain multiple player alerts.</p>
+        <div class="tbl" id="ctTypeTable"></div>
+      </section>
+
+      <section class="card">
+        <h2>Provider and amount summary</h2>
+        <p class="ct-hint">GGR, deposit, adjustment and jackpot values are kept in their original metric and currency context; unrelated amounts are not added together.</p>
+        <div class="tbl" id="ctProviderTable"></div>
+      </section>
+
+      <section class="card">
+        <h2>Alert value summary</h2>
+        <p class="ct-hint">Metrics are separated by alert family, party/provider and currency. Deposit alert values have no currency label in the source Body and are marked accordingly.</p>
+        <div class="tbl" id="ctMetricTable"></div>
+      </section>
+
+      <section class="card">
+        <h2>Partner / brand investigation summary</h2>
+        <div class="tbl" id="ctPartyTable"></div>
+      </section>
+
+      <section class="card">
+        <div class="ct-section-heading">
+          <div><h2>Filtered alert records</h2><p class="ct-hint">Select a row to inspect extracted Body fields and the complete original message.</p></div>
+          <div class="row ct-pagination"><button id="ctPrev" disabled>Previous</button><span id="ctPageInfo"></span><button id="ctNext" disabled>Next</button></div>
+        </div>
+        <div class="tbl ct-records" id="ctRecordsTable"></div>
+      </section>
+    </div>
+  </main>
+</div>

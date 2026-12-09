@@ -1,5 +1,5 @@
-// Shared app actions plus Relum view events. The header and upload area are
-// provider-neutral; the active module receives the selected file/actions.
+// Shared app actions plus Relum view events. The upload area and header actions
+// are provider-neutral; the active module receives the selected file/actions.
 function initAlerts() {
   $('#pPrev').onclick = () => { page = Math.max(0, page - 1); drawRec(); };
   $('#pNext').onclick = () => { page++; drawRec(); };
@@ -11,21 +11,30 @@ function initAlerts() {
 function syncAppChrome() {
   const module = window.ACTIVE_MODULE || 'relum';
   const isGalaxsys = module === 'galaxsys';
-  const hasData = isGalaxsys ? (typeof GX_STATE !== 'undefined' && !!GX_STATE.data) : ALL.length > 0;
+  const isCentrivo = module === 'centrivo';
+  const hasData = isGalaxsys ? (typeof GX_STATE !== 'undefined' && !!GX_STATE.data)
+    : isCentrivo ? (typeof CT_STATE !== 'undefined' && !!CT_STATE.data)
+      : ALL.length > 0;
+
   $('#sharedUploadPanel').classList.toggle('hide', hasData);
-  $('#viewRelum').classList.toggle('hide', isGalaxsys || !hasData);
+  $('#viewRelum').classList.toggle('hide', isGalaxsys || isCentrivo || !hasData);
   $('#viewGalaxsys').classList.toggle('hide', !isGalaxsys || !hasData);
+  $('#viewCentrivo')?.classList.toggle('hide', !isCentrivo || !hasData);
   $('#bPdf').disabled = !hasData;
   $('#bXls').disabled = !hasData;
-  $('#bar')?.classList.toggle('hide', isGalaxsys || !ALL.length);
+  $('#bar')?.classList.toggle('hide', isGalaxsys || isCentrivo || !ALL.length);
+
   if (!hasData) status('No file loaded');
   else if (isGalaxsys) status(`Galaxsys: ${GX_STATE.fileName} · ${GX_STATE.all.length.toLocaleString()} records`);
+  else if (isCentrivo) status(`Centrivo: ${CT_STATE.fileName} · ${CT_STATE.all.length.toLocaleString()} alert records`);
   else status(`Relum: ${ALL.length.toLocaleString()} alerts loaded`);
 }
 
 function uploadForActiveModule(file) {
   if (!file) return;
-  if ((window.ACTIVE_MODULE || 'relum') === 'galaxsys') gxLoadFile(file);
+  const module = window.ACTIVE_MODULE || 'relum';
+  if (module === 'galaxsys') gxLoadFile(file);
+  else if (module === 'centrivo') ctLoadFile(file);
   else load(file);
 }
 
@@ -48,10 +57,17 @@ $('#file').onchange = event => {
   if (file) uploadForActiveModule(file);
 };
 $('#bXls').onclick = () => {
-  if ((window.ACTIVE_MODULE || 'relum') === 'galaxsys') {
+  const module = window.ACTIVE_MODULE || 'relum';
+  if (module === 'galaxsys') {
     if (!GX_STATE.filtered.length) return showError('Nothing to export', Error('No Galaxsys records match the current filters.'));
     loading('Building Galaxsys Excel workbook');
     setTimeout(gxExportExcel, 50);
+    return;
+  }
+  if (module === 'centrivo') {
+    if (!CT_STATE.filtered.length) return showError('Nothing to export', Error('No Centrivo records match the current filters.'));
+    loading('Building Centrivo Excel workbook');
+    setTimeout(ctExportExcel, 50);
     return;
   }
   if (!ROWS.length) return showError('Nothing to export', Error('No alerts match the current filters.'));
@@ -60,10 +76,17 @@ $('#bXls').onclick = () => {
 };
 $('#bPdf').onclick = () => {
   if (!window.jspdf?.jsPDF) return showError('PDF export failed', Error('The PDF library did not load. Check your internet connection.'));
-  if ((window.ACTIVE_MODULE || 'relum') === 'galaxsys') {
+  const module = window.ACTIVE_MODULE || 'relum';
+  if (module === 'galaxsys') {
     if (!GX_STATE.filtered.length) return showError('Nothing to export', Error('No Galaxsys records match the current filters.'));
     loading('Building Galaxsys PDF report', 'Preparing the summary and alert table…');
     setTimeout(gxExportPdf, 50);
+    return;
+  }
+  if (module === 'centrivo') {
+    if (!CT_STATE.filtered.length) return showError('Nothing to export', Error('No Centrivo records match the current filters.'));
+    loading('Building Centrivo PDF report', 'Preparing analytical summary, charts and alert table…');
+    setTimeout(ctExportPdf, 50);
     return;
   }
   if (!ROWS.length) return showError('Nothing to export', Error('No alerts match the current filters.'));
@@ -71,7 +94,9 @@ $('#bPdf').onclick = () => {
   setTimeout(exportPdf, 50);
 };
 $('#bReset').onclick = () => {
-  if ((window.ACTIVE_MODULE || 'relum') === 'galaxsys') gxClearData();
+  const module = window.ACTIVE_MODULE || 'relum';
+  if (module === 'galaxsys') gxClearData();
+  else if (module === 'centrivo') ctClearData();
   else clearRelumData();
   syncAppChrome();
 };

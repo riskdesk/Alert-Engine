@@ -1,0 +1,32 @@
+/* Centrivo dashboard uses the shared bar, card, KPI, table and control system. */
+#ctFilterCount{align-self:center;font-size:12px;color:var(--mute)}
+#ctMain{padding:14px 24px 22px;display:grid;gap:14px}
+.ct-content{padding:0;display:grid;gap:14px}
+.ct-date-note{margin:0;padding:8px 24px 0;color:var(--mute);font-size:11px;line-height:1.55}
+.ct-quality{font-size:11px;color:var(--mute);margin:10px 0 0;line-height:1.6}
+.ct-hint{font-size:11px;color:var(--mute);margin:0 0 9px}
+.ct-chart{height:285px}
+.ct-chart-grid .wide .ct-chart{height:320px}
+.ct-records{max-height:72vh}
+.ct-records table{min-width:1180px;font-size:11px}
+.ct-records th,.ct-records td{padding:7px 8px;white-space:nowrap}
+.ct-record{cursor:pointer}
+.ct-record:hover td{background:var(--soft)}
+.ct-detail-row td{background:var(--soft)!important;padding:12px 14px}
+.ct-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px 16px}
+.ct-details div{display:grid;gap:2px;font-size:11px;min-width:0}
+.ct-details b{color:var(--mute);font-weight:500}
+.ct-details span{overflow-wrap:anywhere}
+.ct-detail-row details{margin-top:12px;color:var(--mute);font-size:11px}
+.ct-detail-row pre{max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:10px;color:var(--ink)}
+.ct-section-heading{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.ct-section-heading h2{margin-bottom:3px}
+.ct-pagination{font-size:11px;color:var(--mute);white-space:nowrap}
+.ct-pagination button{font-size:11px;padding:5px 8px}
+@media(max-width:900px){
+  #ctMain{padding:10px 12px}
+  .ct-date-note{padding-left:12px;padding-right:12px}
+  .ct-section-heading{flex-direction:column}
+  .ct-chart{height:260px}
+}
+@media(max-width:600px){.ct-chart-grid{grid-template-columns:1fr}}
